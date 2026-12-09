@@ -34,7 +34,7 @@ buildNumber.properties
 *.iws
 *.iml
 *.ipr
-out/
+/out/
 
 # Variables de entorno y credenciales locales
 .env

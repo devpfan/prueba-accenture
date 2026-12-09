@@ -11,12 +11,11 @@ spring:
     pool:
       initial-size: ${R2DBC_POOL_INITIAL_SIZE:5}
       max-size: ${R2DBC_POOL_MAX_SIZE:10}
-  datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:franchise_db}?sslmode=${DB_SSL_MODE:disable}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:postgres}
   flyway:
     enabled: ${FLYWAY_ENABLED:true}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:franchise_db}?sslmode=${DB_SSL_MODE:disable}
+    user: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
     locations: classpath:db/migration
 
 management:
