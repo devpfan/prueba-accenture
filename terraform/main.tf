@@ -14,13 +14,16 @@ provider "neon" {
 }
 
 resource "neon_project" "franchise" {
-  name       = var.project_name
+  name       = "franchise-api"
+  org_id     = var.org_id
   region_id  = var.region_id
-  pg_version = var.postgres_version
+  pg_version = 16
+  history_retention_seconds = 21600
 
   branch {
-    name          = var.branch_name
-    database_name = var.database_name
-    role_name     = var.database_user
+    name          = "main"
+    database_name = "franchise_db"
+    role_name     = "franchise_user"
   }
 }
+

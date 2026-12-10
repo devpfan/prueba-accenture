@@ -10,10 +10,18 @@ variable "project_name" {
   default     = "franchise-api"
 }
 
-variable "region_id" {
-  description = "Identificador de la región de Neon."
+variable "org_id" {
   type        = string
+  description = "ID de la organización en Neon"
 }
+
+variable "region_id" {
+  type        = string
+  default     = "aws-us-east-1"
+  description = "Identificador de la región de Neon"
+}
+
+
 
 variable "postgres_version" {
   description = "Versión principal de PostgreSQL."
