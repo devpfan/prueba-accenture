@@ -2,8 +2,10 @@ package com.devpfan.franchise.infrastructure.adapter.in.web;
 
 import com.devpfan.franchise.domain.exception.DuplicateResourceException;
 import com.devpfan.franchise.domain.model.Franchise;
+import com.devpfan.franchise.domain.model.MaxStockProduct;
 import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
+import com.devpfan.franchise.domain.port.in.GetMaxStockProductsUseCase;
 import com.devpfan.franchise.infrastructure.config.UseCaseConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
+import reactor.core.publisher.Flux;
 
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -34,6 +37,9 @@ class FranchiseControllerTest {
 
     @MockitoBean
     private AddBranchToFranchiseUseCase addBranchToFranchiseUseCase;
+
+    @MockitoBean
+    private GetMaxStockProductsUseCase getMaxStockProductsUseCase;
 
     @Test
     void createFranchiseShouldReturnCreatedWhenRequestIsValid() {
@@ -113,5 +119,23 @@ class FranchiseControllerTest {
                 .expectBody()
                 .jsonPath("$.status").isEqualTo(409)
                 .jsonPath("$.path").isEqualTo("/api/v1/franchises");
+    }
+
+    @Test
+    void getMaxStockProductsShouldReturnProductAndBranchData() {
+        when(getMaxStockProductsUseCase.getMaxStockProducts(1L))
+                .thenReturn(Flux.just(new MaxStockProduct(
+                        10L, "Producto Norte", 25, 2L, "Sucursal Norte")));
+
+        webTestClient.get()
+                .uri("/api/v1/franchises/1/max-stock-products")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$[0].productId").isEqualTo(10)
+                .jsonPath("$[0].productName").isEqualTo("Producto Norte")
+                .jsonPath("$[0].stock").isEqualTo(25)
+                .jsonPath("$[0].branchId").isEqualTo(2)
+                .jsonPath("$[0].branchName").isEqualTo("Sucursal Norte");
     }
 }

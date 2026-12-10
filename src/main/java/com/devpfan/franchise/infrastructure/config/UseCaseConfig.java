@@ -4,11 +4,13 @@ import com.devpfan.franchise.application.usecase.AddBranchToFranchiseService;
 import com.devpfan.franchise.application.usecase.AddProductToBranchService;
 import com.devpfan.franchise.application.usecase.CreateFranchiseService;
 import com.devpfan.franchise.application.usecase.DeleteProductFromBranchService;
+import com.devpfan.franchise.application.usecase.GetMaxStockProductsService;
 import com.devpfan.franchise.application.usecase.UpdateProductStockService;
 import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.AddProductToBranchUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.DeleteProductFromBranchUseCase;
+import com.devpfan.franchise.domain.port.in.GetMaxStockProductsUseCase;
 import com.devpfan.franchise.domain.port.in.UpdateProductStockUseCase;
 import com.devpfan.franchise.domain.port.out.BranchRepositoryPort;
 import com.devpfan.franchise.domain.port.out.FranchiseRepositoryPort;
@@ -51,5 +53,12 @@ public class UseCaseConfig {
     @Bean
     public UpdateProductStockUseCase updateProductStockUseCase(ProductRepositoryPort productRepositoryPort) {
         return new UpdateProductStockService(productRepositoryPort);
+    }
+
+    @Bean
+    public GetMaxStockProductsUseCase getMaxStockProductsUseCase(
+            FranchiseRepositoryPort franchiseRepositoryPort,
+            ProductRepositoryPort productRepositoryPort) {
+        return new GetMaxStockProductsService(franchiseRepositoryPort, productRepositoryPort);
     }
 }
