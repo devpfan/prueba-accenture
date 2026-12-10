@@ -3,11 +3,13 @@ package com.devpfan.franchise.infrastructure.adapter.in.web;
 import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.GetMaxStockProductsUseCase;
+import com.devpfan.franchise.domain.port.in.UpdateFranchiseNameUseCase;
 import com.devpfan.franchise.infrastructure.adapter.in.web.dto.BranchResponse;
 import com.devpfan.franchise.infrastructure.adapter.in.web.dto.CreateBranchRequest;
 import com.devpfan.franchise.infrastructure.adapter.in.web.dto.CreateFranchiseRequest;
 import com.devpfan.franchise.infrastructure.adapter.in.web.dto.FranchiseResponse;
 import com.devpfan.franchise.infrastructure.adapter.in.web.dto.MaxStockProductResponse;
+import com.devpfan.franchise.infrastructure.adapter.in.web.dto.UpdateNameRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import reactor.core.publisher.Mono;
 import reactor.core.publisher.Flux;
 
@@ -32,6 +35,7 @@ public class FranchiseController {
     private final CreateFranchiseUseCase createFranchiseUseCase;
     private final AddBranchToFranchiseUseCase addBranchToFranchiseUseCase;
     private final GetMaxStockProductsUseCase getMaxStockProductsUseCase;
+    private final UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
 
     @PostMapping
     public Mono<ResponseEntity<FranchiseResponse>> createFranchise(
@@ -54,5 +58,14 @@ public class FranchiseController {
     public Flux<MaxStockProductResponse> getMaxStockProducts(@PathVariable Long franchiseId) {
         return getMaxStockProductsUseCase.getMaxStockProducts(franchiseId)
                 .map(MaxStockProductResponse::from);
+    }
+
+    @PatchMapping("/{franchiseId}/name")
+    public Mono<ResponseEntity<FranchiseResponse>> updateFranchiseName(
+            @PathVariable Long franchiseId,
+            @Valid @RequestBody UpdateNameRequest request) {
+        return updateFranchiseNameUseCase.updateName(franchiseId, request.name())
+                .map(FranchiseResponse::from)
+                .map(ResponseEntity::ok);
     }
 }

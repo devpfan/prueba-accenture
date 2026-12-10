@@ -24,6 +24,12 @@ public class BranchPersistenceAdapter implements BranchRepositoryPort {
     }
 
     @Override
+    public Mono<Branch> findById(Long id) {
+        return branchR2dbcRepository.findById(id)
+                .map(BranchPersistenceMapper::toDomain);
+    }
+
+    @Override
     public Mono<Boolean> existsById(Long id) {
         return branchR2dbcRepository.existsById(id);
     }

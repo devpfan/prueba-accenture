@@ -5,12 +5,18 @@ import com.devpfan.franchise.application.usecase.AddProductToBranchService;
 import com.devpfan.franchise.application.usecase.CreateFranchiseService;
 import com.devpfan.franchise.application.usecase.DeleteProductFromBranchService;
 import com.devpfan.franchise.application.usecase.GetMaxStockProductsService;
+import com.devpfan.franchise.application.usecase.UpdateBranchNameService;
+import com.devpfan.franchise.application.usecase.UpdateFranchiseNameService;
+import com.devpfan.franchise.application.usecase.UpdateProductNameService;
 import com.devpfan.franchise.application.usecase.UpdateProductStockService;
 import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.AddProductToBranchUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.DeleteProductFromBranchUseCase;
 import com.devpfan.franchise.domain.port.in.GetMaxStockProductsUseCase;
+import com.devpfan.franchise.domain.port.in.UpdateBranchNameUseCase;
+import com.devpfan.franchise.domain.port.in.UpdateFranchiseNameUseCase;
+import com.devpfan.franchise.domain.port.in.UpdateProductNameUseCase;
 import com.devpfan.franchise.domain.port.in.UpdateProductStockUseCase;
 import com.devpfan.franchise.domain.port.out.BranchRepositoryPort;
 import com.devpfan.franchise.domain.port.out.FranchiseRepositoryPort;
@@ -60,5 +66,21 @@ public class UseCaseConfig {
             FranchiseRepositoryPort franchiseRepositoryPort,
             ProductRepositoryPort productRepositoryPort) {
         return new GetMaxStockProductsService(franchiseRepositoryPort, productRepositoryPort);
+    }
+
+    @Bean
+    public UpdateFranchiseNameUseCase updateFranchiseNameUseCase(
+            FranchiseRepositoryPort franchiseRepositoryPort) {
+        return new UpdateFranchiseNameService(franchiseRepositoryPort);
+    }
+
+    @Bean
+    public UpdateBranchNameUseCase updateBranchNameUseCase(BranchRepositoryPort branchRepositoryPort) {
+        return new UpdateBranchNameService(branchRepositoryPort);
+    }
+
+    @Bean
+    public UpdateProductNameUseCase updateProductNameUseCase(ProductRepositoryPort productRepositoryPort) {
+        return new UpdateProductNameService(productRepositoryPort);
     }
 }

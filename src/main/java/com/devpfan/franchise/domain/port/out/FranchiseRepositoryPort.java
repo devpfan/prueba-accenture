@@ -10,6 +10,8 @@ public interface FranchiseRepositoryPort {
 
     Mono<Franchise> save(Franchise franchise);
 
+    Mono<Franchise> findById(Long id);
+
     Mono<Boolean> existsByName(String name);
 
     Mono<Boolean> existsById(Long id);

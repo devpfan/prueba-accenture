@@ -6,6 +6,7 @@ import com.devpfan.franchise.domain.model.MaxStockProduct;
 import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.GetMaxStockProductsUseCase;
+import com.devpfan.franchise.domain.port.in.UpdateFranchiseNameUseCase;
 import com.devpfan.franchise.infrastructure.config.UseCaseConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +41,9 @@ class FranchiseControllerTest {
 
     @MockitoBean
     private GetMaxStockProductsUseCase getMaxStockProductsUseCase;
+
+    @MockitoBean
+    private UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
 
     @Test
     void createFranchiseShouldReturnCreatedWhenRequestIsValid() {
@@ -137,5 +141,41 @@ class FranchiseControllerTest {
                 .jsonPath("$[0].stock").isEqualTo(25)
                 .jsonPath("$[0].branchId").isEqualTo(2)
                 .jsonPath("$[0].branchName").isEqualTo("Sucursal Norte");
+    }
+
+    @Test
+    void updateFranchiseNameShouldReturnUpdatedFranchise() {
+        when(updateFranchiseNameUseCase.updateName(1L, "Franquicia Renovada"))
+                .thenReturn(Mono.just(new Franchise(1L, "Franquicia Renovada")));
+
+        webTestClient.patch()
+                .uri("/api/v1/franchises/1/name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("""
+                        {
+                          "name": "Franquicia Renovada"
+                        }
+                        """)
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.id").isEqualTo(1)
+                .jsonPath("$.name").isEqualTo("Franquicia Renovada");
+    }
+
+    @Test
+    void updateFranchiseNameShouldRejectBlankName() {
+        webTestClient.patch()
+                .uri("/api/v1/franchises/1/name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("""
+                        {
+                          "name": "   "
+                        }
+                        """)
+                .exchange()
+                .expectStatus().isBadRequest();
+
+        verifyNoInteractions(updateFranchiseNameUseCase);
     }
 }
