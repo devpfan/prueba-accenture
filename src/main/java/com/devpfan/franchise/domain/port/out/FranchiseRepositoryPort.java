@@ -11,4 +11,6 @@ public interface FranchiseRepositoryPort {
     Mono<Franchise> save(Franchise franchise);
 
     Mono<Boolean> existsByName(String name);
+
+    Mono<Boolean> existsById(Long id);
 }

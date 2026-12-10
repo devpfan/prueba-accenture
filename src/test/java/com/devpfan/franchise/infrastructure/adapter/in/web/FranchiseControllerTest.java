@@ -2,6 +2,7 @@ package com.devpfan.franchise.infrastructure.adapter.in.web;
 
 import com.devpfan.franchise.domain.exception.DuplicateResourceException;
 import com.devpfan.franchise.domain.model.Franchise;
+import com.devpfan.franchise.domain.port.in.AddBranchToFranchiseUseCase;
 import com.devpfan.franchise.domain.port.in.CreateFranchiseUseCase;
 import com.devpfan.franchise.infrastructure.config.UseCaseConfig;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,9 @@ class FranchiseControllerTest {
 
     @MockitoBean
     private CreateFranchiseUseCase createFranchiseUseCase;
+
+    @MockitoBean
+    private AddBranchToFranchiseUseCase addBranchToFranchiseUseCase;
 
     @Test
     void createFranchiseShouldReturnCreatedWhenRequestIsValid() {

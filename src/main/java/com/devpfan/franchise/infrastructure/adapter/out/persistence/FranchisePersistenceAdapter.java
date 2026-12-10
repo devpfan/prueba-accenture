@@ -27,4 +27,9 @@ public class FranchisePersistenceAdapter implements FranchiseRepositoryPort {
     public Mono<Boolean> existsByName(String name) {
         return franchiseR2dbcRepository.existsByName(name);
     }
+
+    @Override
+    public Mono<Boolean> existsById(Long id) {
+        return franchiseR2dbcRepository.existsById(id);
+    }
 }
