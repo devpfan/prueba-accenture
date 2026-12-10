@@ -1,0 +1,11 @@
+.git
+.gradle
+**/.gradle
+build
+**/build
+.env
+.env.*
+doc_temp
+terraform
+*.tfstate
+*.tfstate.*

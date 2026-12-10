@@ -16,5 +16,24 @@ services:
       timeout: 5s
       retries: 5
 
+  app:
+    build:
+      context: .
+    container_name: franchise-api
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-franchise_db}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_SSL_MODE: disable
+      FLYWAY_ENABLED: ${FLYWAY_ENABLED:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
